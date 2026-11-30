@@ -5,15 +5,16 @@ export const Naplo = () => {
   const [GetWater,SetWater] = useState(0);
   const [input,setinput] = useState(0);
   var daily_goal = 2000;
-  var fix = 2000;
-
+  const percent = Math.min(
+    100,
+    Math.max(0, Math.round((GetWater / daily_goal) * 100))
+  );
   var honapok = ["Január","Február","Március","Április","Május","Június","Július","Augusztus","Szeptember","Október","November","December"]
   var etelek = [{food: "elet1", info: "200g 600 cal"},{food: "elet2", info: "200g 600 cal"},{food: "elet3", info: "200g 600 cal"}]
 
-  const handleAddWater = () => {
+const handleAddWater = () => {
     SetWater(GetWater + input)
     console.log(daily_goal - GetWater)
-    console.log(daily_goal / fix)
 };
 
   return (
@@ -79,9 +80,14 @@ export const Naplo = () => {
                   <div className="pb-15">
                       <div className="grid grid-cols-2 grid-flow-col grid-rows">
                           <h3 className="text-left">Water</h3>
-                          <p className="text-right">1.85L/2L</p>
+                          <p className="text-right">{daily_goal * (percent / 100) / 1000}L/2L</p>
                       </div>
-                      <hr className={`h-1.5 w-full bg-linear-to-r from-blue-500 from-${daily_goal / fix}% to-gray-500 to-${daily_goal / fix}% rounded-full border-0`} />
+                      <hr
+                      className="h-1.5 w-full rounded-full border-0"
+                        style={{
+                          background: `linear-gradient(to right, #3b82f6 ${percent}%, #6b7280 ${percent}%)`,
+                        }}
+                      />
                   </div>
                 </div>
               </div>
