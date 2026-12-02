@@ -10,58 +10,43 @@ export const Naplo = () => {
     Math.max(0, Math.round((GetWater / daily_goal) * 100))
   );
   var honapok = ["Január","Február","Március","Április","Május","Június","Július","Augusztus","Szeptember","Október","November","December"]
-  var etelek = [{food: "elet1", info: "200g 600 cal"},{food: "elet2", info: "200g 600 cal"},{food: "elet3", info: "200g 600 cal"}]
+  var etelek = [{food: "elet1", info: "200g 600 cal"},{food: "elet2", info: "200g 600 cal"},{food: "elet3", info: "200g 600 cal"},{food: "elet4", info: "200g 600 cal"}]
 
 const handleAddWater = () => {
     SetWater(GetWater + input)
     console.log(daily_goal - GetWater)
 };
 
+
+
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4">
+      <div className="grid md:grid-cols-2 md:grid-cols-2 gap-6 p-4">
           <div>
               <div className="grid w-[90%] bg-[var(--color-box-fill)] pt-5 pb-20 mt-5 rounded-2xl shadow-md">
                 <div className="grid h-auto w-90 mx-auto pb-5">
                   <input className="w-90 border rounded-full bg-white h-7 p-3 mx-auto" type="search"/>
                 </div>
                 <div className="grid grid-cols-1 grid-flow-col grid-rows-1 h-auto w-90 mx-auto">
-                  <div className=" grid grid-cols-0 grid-flow-col grid-rows-3">
-                    <div className="grid grid-cols-[50px_1fr_50px] gap-3 w-90 h-15 bg-gray-300 m-1 grid rounded-2xl items-center p-2">
-                        <img src="https://placehold.co/50x50" className="rounded-md"/>
-                      <div className="grid grid-cols-1 grid-flow-col grid-rows-2 text-[0.65em] font-bold justify-start">
-                          <div>
-                            <p>Étel Neve</p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <div className="grid grid-cols-1 gap-2">
+                      {etelek.map((value, index) => (
+                        <div
+                          key={value.food ?? index}
+                          className="grid grid-cols-[50px_1fr_50px] gap-3 w-90 h-15 bg-gray-300 m-1 rounded-2xl items-center p-2"
+                        >
+                          <img src="https://placehold.co/50x50" alt={value.food} className="rounded-md" />
+                          <div className="grid grid-cols-1 grid-rows-2 text-[0.65em] font-bold justify-start">
+                            <div>
+                              <p>{value.food}</p>
+                            </div>
+                            <div>
+                              <p>{value.info}</p>
+                            </div>
                           </div>
-                          <div>
-                            <p>200g 600 cal</p>
-                          </div>
-                      </div>
-                      <img src="https://placehold.co/50x50"/>
-                    </div>
-                    <div className="grid grid-cols-[50px_1fr_50px] gap-3 w-90 h-15 bg-gray-300 m-1 grid rounded-2xl items-center p-2">
-                        <img src="https://placehold.co/50x50" className="rounded-md"/>
-                      <div className="grid grid-cols-1 grid-flow-col grid-rows-2 text-[0.65em] font-bold justify-start">
-                          <div>
-                            <p>Étel Neve</p>
-                          </div>
-                          <div>
-                            <p>200g 600 cal</p>
-                          </div>
-                      </div>
-                      <img src="https://placehold.co/50x50"/>
-                    </div>
-                    <div className="grid grid-cols-[50px_1fr_50px] gap-3 w-90 h-15 bg-gray-300 m-1 grid rounded-2xl items-center p-2">
-                        <img src="https://placehold.co/50x50"className="rounded-md"/>
-                      <div className="grid grid-cols-1 grid-flow-col grid-rows-2 text-[0.65em] font-bold justify-start">
-                          <div>
-                            <p>Étel Neve</p>
-                          </div>
-                          <div>
-                            <p>200g 600 cal</p>
-                          </div>
-                      </div>
-                      <img src="https://placehold.co/50x50"/>
+                          <img src="https://placehold.co/50x50" alt="" className="rounded-md" />
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -101,7 +86,9 @@ const handleAddWater = () => {
                   )}
                 </select>
                 <select name="" id="">
-                  <option value="asd">asd</option>
+                  <option value="fogyas">Fogyás</option>
+                  <option value="fogyas">Tömegelés</option>
+                  <option value="fogyas">Stagnálás</option>
                 </select>
               </div>
               <div className="m-10">
@@ -146,7 +133,7 @@ const handleAddWater = () => {
                 <div className="grid grid-cols-1 grid-flow-col grid-rows-1 h-auto w-90 mx-auto">
                   <div className=" grid grid-cols-0 grid-flow-col grid-rows-3">
                   {(etelek.map((value => 
-                      <div className="grid grid-cols-[50px_1fr_50px] gap-3 w-90 h-15 bg-gray-300 m-1 grid rounded-2xl items-center p-2">a
+                      <div className="grid grid-cols-[50px_1fr_50px] gap-3 w-90 h-15 bg-gray-300 m-1 rounded-2xl items-center p-2">a
                         <img src="https://placehold.co/50x50" className="rounded-md"/>
                       <div className="grid grid-cols-1 grid-flow-col grid-rows-2 text-[0.65em] font-bold justify-start">
                           <div>
