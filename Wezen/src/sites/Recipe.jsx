@@ -89,9 +89,9 @@ function Recipe() {
     return (
       <div
         name="receptek-container"
-        className=" m-5 flex-wrap gap-1 bg-box-fill rounded-xl drop-shadow-xl/25 "
+        className="m-5 flex-wrap gap-1 rounded-xl bg-box-fill drop-shadow-xl/25 xl:flex xl:flex-row xl:flex-nowrap xl:items-start xl:justify-around xl:gap-5 xl:m-5"
       >
-        <div className="m-5 pt-5 flex flex-row items-center justify-center gap-5 md:hidden">
+        <div className="m-5 pt-5 flex flex-row items-center justify-center gap-5 xl:hidden ">
           <button
             onClick={() => setActiveTab("receptek")}
             type="button"
@@ -122,13 +122,14 @@ function Recipe() {
           name="receptek"
           className={
             activeTab === "receptek"
-              ? "flex flex-col gap-5 flex-wrap w-full"
-              : "hidden"
+              ? "flex flex-col gap-5 flex-wrap w-full xl:flex xl:flex-col xl:flex-wrap xl:w-[60%]"
+              : "hidden flex-col flex-wrap gap-5 xl:flex xl:w-[60%]"
           }
         >
+          <h1 className="text-center">Receptek</h1>
           <div
             name="input-container"
-            className="mx-5 md:mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-2 drop-shadow-md"
+            className="mx-5 xl:mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-2 drop-shadow-xl"
           >
             <svg
               className="h-5 w-5 shrink-0 text-text"
@@ -156,19 +157,23 @@ function Recipe() {
           >
             {recipes.map((rec) => (
               <div
-                className="flex flex-col gap-1 w-[90%] sm:w-[47%]  p-2 bg-white rounded-xl drop-shadow-md"
+                className="flex flex-col gap-1 w-[90%] sm:w-[47%] p-2 bg-white rounded-xl drop-shadow-xl xl:grid xl:grid-cols-[100px_minmax(0,1fr)] xl:items-start xl:gap-x-4 xl:gap-y-2 xl:w-full"
                 key={rec.id}
               >
-                <img src={rec.img} alt={rec.name} />
-                <div className="h-fit">
+                <img
+                  src={rec.img}
+                  alt={rec.name}
+                  className="xl:row-start-1 xl:h-[100px] xl:w-[100px] xl:object-cover"
+                />
+                <div className="h-fit xl:col-start-2 xl:row-start-1 xl:min-w-0">
                   <h2 className="max-w-[95%] h-[2.36em] leading-[1.18] line-clamp-2">
                     {rec.name}
                   </h2>
                   <div
                     name="time-difficulty-container"
-                    className="flex flew-row flex-wrap gap-2 w-fit"
+                    className="mt-2 flex w-fit max-w-full flex-wrap gap-2"
                   >
-                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit bg-secondary px-2 p-1 rounded-xl text-white">
+                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit max-w-full bg-secondary px-2 p-1 rounded-xl text-white">
                       <svg
                         className="w-4 h-4 stroke-nav-text"
                         viewBox="0 0 24 24"
@@ -193,7 +198,7 @@ function Recipe() {
                       </svg>
                       <p className="text-nav-text">{rec.time}</p>
                     </div>
-                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit bg-secondary px-2 p-1 rounded-xl text-white">
+                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit max-w-full bg-secondary px-2 p-1 rounded-xl text-white">
                       <svg
                         className="w-4 h-4 stroke-nav-text"
                         viewBox="0 0 24 24"
@@ -218,17 +223,14 @@ function Recipe() {
                       </svg>
                       <p className="text-nav-text">{rec.difficulty}</p>
                     </div>
-                  </div>
-                </div>
-                <div
-                  name="kcal"
-                  className="flex flex-row flex-wrap gap-2 w-fit font-semibold mt-2"
-                >
-                  <div className="w-fit bg-box-fill px-2 p-1 rounded-xl text-text">
-                    <p className="text-text">{rec.kcal} kcal/adag</p>
-                  </div>
-                  <div className="w-fit bg-box-fill px-2 p-1 rounded-xl text-text">
-                    <p className="text-text">{rec.portion}</p>
+                    <div className="w-fit max-w-full bg-box-fill px-2 py-1 rounded-xl text-text">
+                      <p className="break-words text-text">
+                        {rec.kcal} kcal/adag
+                      </p>
+                    </div>
+                    <div className="w-fit max-w-full bg-box-fill px-2 py-1 rounded-xl text-text">
+                      <p className="text-text">{rec.portion}</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -240,13 +242,14 @@ function Recipe() {
           name="kedvencek"
           className={
             activeTab === "kedvencek"
-              ? "flex flex-col gap-5 flex-wrap w-full"
-              : "hidden md:flex"
+              ? "flex flex-col gap-5 flex-wrap w-full xl:flex xl:flex-col xl:flex-wrap xl:w-[45%]"
+              : "hidden flex-col flex-wrap gap-5 xl:flex xl:w-[35%]"
           }
         >
+          <h1 className="text-center">Kedvencek</h1>
           <div
             name="input-container"
-            className="mx-5 md:mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-2 drop-shadow-md"
+            className="mx-5 xl:mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-2 drop-shadow-xl"
           >
             <svg
               className="h-5 w-5 shrink-0 text-text"
@@ -274,19 +277,23 @@ function Recipe() {
           >
             {favourites.map((rec) => (
               <div
-                className="flex flex-col gap-1 w-[90%] sm:w-[47%]  p-2 bg-white rounded-xl drop-shadow-md"
+                className="flex flex-col gap-1 w-[90%] sm:w-[47%] p-2 bg-white rounded-xl drop-shadow-xl xl:grid xl:grid-cols-[100px_minmax(0,1fr)] xl:items-start xl:gap-x-4 xl:gap-y-2 xl:w-full"
                 key={rec.id}
               >
-                <img src={rec.img} alt={rec.name} />
-                <div className="h-fit">
+                <img
+                  src={rec.img}
+                  alt={rec.name}
+                  className="xl:row-start-1 xl:h-[100px] xl:w-[100px] xl:object-cover"
+                />
+                <div className="h-fit xl:col-start-2 xl:row-start-1 xl:min-w-0">
                   <h2 className="max-w-[95%] h-[2.36em] leading-[1.18] line-clamp-2">
                     {rec.name}
                   </h2>
                   <div
                     name="time-difficulty-container"
-                    className="flex flew-row flex-wrap gap-2 w-fit"
+                    className="mt-2 flex w-fit max-w-full flex-wrap gap-2"
                   >
-                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit bg-secondary px-2 p-1 rounded-xl text-white">
+                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit max-w-full bg-secondary px-2 p-1 rounded-xl text-white">
                       <svg
                         className="w-4 h-4 stroke-nav-text"
                         viewBox="0 0 24 24"
@@ -311,7 +318,7 @@ function Recipe() {
                       </svg>
                       <p className="text-nav-text">{rec.time}</p>
                     </div>
-                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit bg-secondary px-2 p-1 rounded-xl text-white">
+                    <div className="font-semibold flex flex-row flex-nowrap items-center justify-center gap-2 text-center w-fit max-w-full bg-secondary px-2 p-1 rounded-xl text-white">
                       <svg
                         className="w-4 h-4 stroke-nav-text"
                         viewBox="0 0 24 24"
@@ -336,17 +343,14 @@ function Recipe() {
                       </svg>
                       <p className="text-nav-text">{rec.difficulty}</p>
                     </div>
-                  </div>
-                </div>
-                <div
-                  name="kcal"
-                  className="flex flex-row flex-wrap gap-2 w-fit font-semibold mt-2"
-                >
-                  <div className="w-fit bg-box-fill px-2 p-1 rounded-xl text-text">
-                    <p className="text-text">{rec.kcal} kcal/adag</p>
-                  </div>
-                  <div className="w-fit bg-box-fill px-2 p-1 rounded-xl text-text">
-                    <p className="text-text">{rec.portion}</p>
+                    <div className="w-fit max-w-full bg-box-fill px-2 py-1 rounded-xl text-text">
+                      <p className="break-words text-text">
+                        {rec.kcal} kcal/adag
+                      </p>
+                    </div>
+                    <div className="w-fit max-w-full bg-box-fill px-2 py-1 rounded-xl text-text">
+                      <p className="text-text">{rec.portion}</p>
+                    </div>
                   </div>
                 </div>
               </div>
