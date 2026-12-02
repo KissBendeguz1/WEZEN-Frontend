@@ -1,6 +1,6 @@
 import "./App.css";
 import { Routes, Route, useLocation } from "react-router-dom";
-import Header from "./components/Header";
+import Navbar from "./components/Navbar";
 import { Naplo } from "./sites/Naplo";
 import Recipe from "./sites/Recipe";
 import CustomRecipe from "./sites/CustomRecipe";
@@ -14,8 +14,12 @@ function App() {
 
   return (
     <div className="flex min-h-screen">
-      {pathname !== "/login" && <Header />}
-      <main className="min-w-0 flex-1">
+      {pathname !== "/login" && <Navbar />}
+      <main
+        className={`min-w-0 flex-1 ${
+          pathname !== "/login" ? "pb-20 md:pb-0" : ""
+        }`}
+      >
         <Routes>
           <Route path="/login" element={<LoginPage />} />
 

@@ -32,10 +32,8 @@ body{
 }
 
 .sidebar {
-  width: 250px;
   background-color: var(--secondary-color);
   color: var(--nav-text-color);
-  padding: 20px;
   flex-shrink: 0;
 }
 
