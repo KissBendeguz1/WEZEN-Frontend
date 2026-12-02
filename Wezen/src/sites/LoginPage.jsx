@@ -65,7 +65,7 @@ function LoginForm({ onShowRegister }) {
     setSubmitSuccess("");
 
     try {
-      await axios.post(
+      const response = await axios.post(
         "/Login/Login",
         {
           username: identifier,
@@ -75,6 +75,9 @@ function LoginForm({ onShowRegister }) {
           headers: { "Content-Type": "application/json" },
         },
       );
+      const UserId = response.data.id;
+      localStorage.setItem("Guid",UserId);
+
       setSubmitSuccess("Sikeres bejelentkezés.");
     } catch (error) {
       setSubmitError(getRequestErrorMessage(error, "A bejelentkezés"));
