@@ -15,7 +15,11 @@ function App() {
   return (
     <div className="flex min-h-screen">
       {pathname !== "/login" && <Navbar />}
-      <main className="min-w-0 flex-1">
+      <main
+        className={`min-w-0 flex-1 ${
+          pathname !== "/login" ? "pb-20 md:pb-0" : ""
+        }`}
+      >
         <Routes>
           <Route path="/login" element={<LoginPage />} />
 

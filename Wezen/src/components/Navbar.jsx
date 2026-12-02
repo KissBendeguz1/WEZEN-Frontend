@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom'
 import NavbarProfileCard from './NavbarProfileCard'
-import { useState } from 'react'; 
 
 const links = [
   {
@@ -20,36 +19,82 @@ const links = [
   },
 ];
 
-
-
+const mobileLinks = [
+  ...links,
+  {
+    to: "/profil",
+    label: "Profil",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="1em"
+        height="1em"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5Z" />
+      </svg>
+    ),
+  },
+];
 
 function Navbar() {
   return (
-    <div className="header-container min-h-screen w-64">
-      <nav className="sidebar relative p-5">
-        <div className="fixed">
-          <h1 className="WezenTitle">Wezen</h1>
-          <ul className="space-y-3">
+    <>
+      <div className="hidden min-h-screen w-64 md:flex">
+        <nav className="sidebar relative min-h-screen w-[250px] p-5">
+          <div className="fixed left-0 top-0 w-[250px]">
+            <h1 className="WezenTitle">Wezen</h1>
+            <ul className="space-y-3 px-3">
             {links.map(({ to, label, icon }) => (
-              <li key={to} className="">
-                <NavLink
-                  to={to}
-                  className={({ isActive }) =>
-                    `flex items-center gap-2 text-left px-5 pt-1 font-bold text-[1.75rem] tracking-wider pb-2 hover:text-[1.75em] sticky border-2 rounded-lg ${
-                      isActive ? "border-nav-text bg-nav-text text-secondary" : "border-transparent bg-transparent hover:bg-nav-text hover:text-secondary transition duration-300 ease-in-out"
-                    }`
-                  }
-                >
-                  {icon}
-                  {label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <NavbarProfileCard />
-        </div>
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    className={({ isActive }) =>
+                      `sticky mx-auto flex w-[200px] items-center gap-2 rounded-lg border-2 px-5 pt-1 pb-2 text-left text-[1.75rem] font-bold tracking-wider hover:text-[1.75em] ${
+                        isActive
+                          ? "border-nav-text bg-nav-text text-secondary"
+                          : "border-transparent bg-transparent text-nav-text hover:bg-nav-text hover:text-secondary transition duration-300 ease-in-out"
+                      }`
+                    }
+                  >
+                    {icon}
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <NavbarProfileCard />
+          </div>
+        </nav>
+      </div>
+
+      <nav
+        className="sidebar fixed bottom-0 left-0 right-0 z-50 w-full p-2 md:hidden"
+        aria-label="Mobil navigáció"
+      >
+        <ul className="flex items-center justify-evenly">
+          {mobileLinks.map(({ to, label, icon }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                aria-label={label}
+                className={({ isActive }) =>
+                  `flex items-center justify-center rounded-lg border-2 p-3 text-2xl transition-colors duration-200 hover:bg-nav-text hover:text-secondary ${
+                    isActive
+                      ? "border-nav-text bg-nav-text text-secondary"
+                      : "border-transparent bg-transparent text-nav-text"
+                  }`
+                }
+              >
+                {icon}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       </nav>
-    </div>
+    </>
   );
 }
 
