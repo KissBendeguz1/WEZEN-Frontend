@@ -39,6 +39,42 @@ function Recipe() {
       kcal: 310,
       portion: "6 adag",
     },
+    {
+      id: 1,
+      img: "https://placehold.co/100x100",
+      name: "Hagyományos marhagulyás",
+      time: "120 perc",
+      difficulty: "Közepes",
+      kcal: 450,
+      portion: "4 adag",
+    },
+    {
+      id: 2,
+      img: "https://placehold.co/100x100",
+      name: "Spaghetti Carbonara",
+      time: "25 perc",
+      difficulty: "Könnyű",
+      kcal: 620,
+      portion: "2 adag",
+    },
+    {
+      id: 3,
+      img: "https://placehold.co/100x100",
+      name: "Grillezett csirkés Cézár saláta",
+      time: "30 perc",
+      difficulty: "Könnyű",
+      kcal: 380,
+      portion: "2 adag",
+    },
+    {
+      id: 4,
+      img: "https://placehold.co/100x100",
+      name: "Túrós palacsinta",
+      time: "45 perc",
+      difficulty: "Könnyű",
+      kcal: 310,
+      portion: "6 adag",
+    },
   ];
 
   const favourites = [
@@ -153,7 +189,7 @@ function Recipe() {
           </div>
           <div
             name="oneRecipe-container"
-            className="flex flex-row gap-5 flex-wrap w-full  p-5 justify-center"
+            className="flex flex-row gap-5 flex-wrap w-full  p-5 justify-center  h-dvh overflow-y-scroll xl:h-[600px] xl:overflow-y-scroll"
           >
             {recipes.map((rec) => (
               <div
@@ -266,14 +302,14 @@ function Recipe() {
             </svg>
             <input
               type="search"
-              aria-label="Receptek keresése"
-              placeholder="Keresés a receptek között..."
+              aria-label="Kedvencek keresése"
+              placeholder="Keresés a kedvencek között..."
               className="min-w-0 flex-1 bg-transparent outline-none"
             />
           </div>
           <div
             name="oneRecipe-container"
-            className="flex flex-row gap-5 flex-wrap w-full  p-5 justify-center"
+            className="flex flex-row gap-5 flex-wrap w-full  p-5 justify-center h-dvh overflow-y-scroll  xl:h-[600px] xl:overflow-y-scroll "
           >
             {favourites.map((rec) => (
               <div
