@@ -105,13 +105,13 @@ function LoginForm({ onShowRegister }) {
       <form className="w-64 justify-start" onSubmit={handleSubmit} noValidate>
         <div className="flex flex-col gap-3">
           <label className="w-auto" htmlFor="loginname">
-            Email / Felhasználónév
+            Felhasználónév
           </label>
           <input
             id="loginname"
             className="w-auto rounded-xl border border-secondary bg-white p-1 text-text"
             type="text"
-            placeholder="abc@email.com / Felhnev1"
+            placeholder="Felhnev1"
             name="loginname"
             value={credentials.identifier}
             onChange={updateCredential("identifier")}
