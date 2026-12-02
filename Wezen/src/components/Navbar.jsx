@@ -8,7 +8,7 @@ const links = [
 ]
 
 
-function Header() {
+function Navbar() {
   return (
     <div className="header-container min-h-screen w-64">
       <nav className="sidebar relative p-5">
@@ -30,4 +30,4 @@ function Header() {
   );
 }
 
-export default Header;
+export default Navbar;
