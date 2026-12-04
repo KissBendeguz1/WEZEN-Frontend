@@ -42,12 +42,12 @@ const mobileLinks = [
 function Navbar() {
   return (
     <>
-      <div className="hidden min-h-screen w-64 md:flex">
-        <nav className="sidebar relative min-h-screen w-[250px] p-5">
+      <div className="hidden min-h-screen w-64 md:flex ">
+        <nav className="sidebar fixed min-h-screen w-[250px] p-5 rounded-r-[20px]">
           <div className="fixed left-0 top-0 w-[250px]">
             <h1 className="WezenTitle">Wezen</h1>
             <ul className="space-y-3 px-3">
-            {links.map(({ to, label, icon }) => (
+              {links.map(({ to, label, icon }) => (
                 <li key={to}>
                   <NavLink
                     to={to}
@@ -88,7 +88,8 @@ function Navbar() {
                   }`
                 }
               >
-                {icon}{label}
+                {icon}
+                {label}
               </NavLink>
             </li>
           ))}
