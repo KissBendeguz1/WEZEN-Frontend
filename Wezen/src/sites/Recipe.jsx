@@ -162,7 +162,7 @@ function Recipe() {
               : "hidden flex-col flex-wrap gap-5 xl:flex xl:w-[60%]"
           }
         >
-          <h1 className="text-center">Receptek</h1>
+          <h1 className="text-center hidden xl:block">Receptek</h1>
           <div
             name="input-container"
             className="mx-5 xl:mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-2 drop-shadow-xl"
@@ -282,7 +282,7 @@ function Recipe() {
               : "hidden flex-col flex-wrap gap-5 xl:flex xl:w-[35%]"
           }
         >
-          <h1 className="text-center">Kedvencek</h1>
+          <h1 className="text-center ">Kedvencek</h1>
           <div
             name="input-container"
             className="mx-5 xl:mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-2 drop-shadow-xl"

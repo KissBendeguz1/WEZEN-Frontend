@@ -42,12 +42,12 @@ const mobileLinks = [
 function Navbar() {
   return (
     <>
-      <div className="hidden min-h-screen w-64 md:flex">
-        <nav className="sidebar relative min-h-screen w-[250px] p-5">
+      <div className="hidden min-h-screen w-64 md:flex ">
+        <nav className="sidebar fixed min-h-screen w-[250px] p-5 rounded-r-[20px]">
           <div className="fixed left-0 top-0 w-[250px]">
             <h1 className="WezenTitle">Wezen</h1>
             <ul className="space-y-3 px-3">
-            {links.map(({ to, label, icon }) => (
+              {links.map(({ to, label, icon }) => (
                 <li key={to}>
                   <NavLink
                     to={to}
@@ -71,7 +71,7 @@ function Navbar() {
       </div>
 
       <nav
-        className="sidebar fixed bottom-0 left-0 right-0 z-50 w-full p-2 md:hidden"
+        className=" sidebar fixed bottom-2 ml-[5%] mr-[5%] z-50 w-[90%] p-1 rounded-[40px] m-auto md:hidden"
         aria-label="Mobil navigáció"
       >
         <ul className="flex items-center justify-evenly">
@@ -81,7 +81,7 @@ function Navbar() {
                 to={to}
                 aria-label={label}
                 className={({ isActive }) =>
-                  `flex items-center justify-center rounded-lg border-2 p-3 text-2xl transition-colors duration-200 hover:bg-nav-text hover:text-secondary ${
+                  `flex flex-col text-xs items-center w-full justify-center rounded-[40px] border-2 px-5 [&>svg]:h-[2em] [&>svg]:w-[2em] transition-colors duration-200 hover:bg-nav-text hover:text-secondary ${
                     isActive
                       ? "border-nav-text bg-nav-text text-secondary"
                       : "border-transparent bg-transparent text-nav-text"
@@ -89,6 +89,7 @@ function Navbar() {
                 }
               >
                 {icon}
+                {label}
               </NavLink>
             </li>
           ))}
