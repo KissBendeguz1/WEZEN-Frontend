@@ -10,7 +10,14 @@ export const Naplo = () => {
     Math.max(0, Math.round((GetWater / daily_goal) * 100))
   );
   var honapok = ["Január","Február","Március","Április","Május","Június","Július","Augusztus","Szeptember","Október","November","December"]
-  var etelek = [{food: "elet1", info: "200g 600 cal"},{food: "elet2", info: "200g 600 cal"},{food: "elet3", info: "200g 600 cal"},{food: "elet4", info: "200g 600 cal"}]
+  var etelek = [
+    {food: "elet1", info: "200g 600 cal"},
+    {food: "elet2", info: "200g 600 cal"},
+    {food: "elet3", info: "200g 600 cal"},
+    {food: "elet4", info: "200g 600 cal"},
+    {food: "elet5", info: "200g 600 cal"},
+    {food: "elet6", info: "200g 600 cal"}
+  ]
 
 const handleAddWater = () => {
     SetWater(GetWater + input)
@@ -22,36 +29,46 @@ const handleAddWater = () => {
   return (
     <>
       <div className="grid md:grid-cols-2 md:grid-cols-2 gap-6 p-4">
-          <div>
-              <div className="grid w-[90%] bg-[var(--color-box-fill)] pt-5 pb-20 mt-5 rounded-2xl shadow-md">
-                <div className="grid h-auto w-90 mx-auto pb-5">
-                  <input className="w-90 border rounded-full bg-white h-7 p-3 mx-auto" type="search"/>
-                </div>
-                <div className="grid grid-cols-1 grid-flow-col grid-rows-1 h-auto w-90 mx-auto">
-                  <div className="grid grid-cols-1 gap-2">
-                    <div className="grid grid-cols-1 gap-2">
-                      {etelek.map((value, index) => (
-                        <div
-                          key={value.food ?? index}
-                          className="grid grid-cols-[50px_1fr_50px] gap-3 w-90 h-15 bg-gray-300 m-1 rounded-2xl items-center p-2"
-                        >
-                          <img src="https://placehold.co/50x50" alt={value.food} className="rounded-md" />
-                          <div className="grid grid-cols-1 grid-rows-2 text-[0.65em] font-bold justify-start">
-                            <div>
-                              <p>{value.food}</p>
-                            </div>
-                            <div>
-                              <p>{value.info}</p>
-                            </div>
-                          </div>
-                          <img src="https://placehold.co/50x50" alt="" className="rounded-md" />
-                        </div>
-                      ))}
+        <div>
+          <div className="grid w-[90%] bg-[var(--color-box-fill)] pt-5 pb-10 mt-5 rounded-2xl shadow-md">
+            <div className="grid h-auto w-90 mx-auto pb-5">
+              <input
+                className="w-90 border rounded-full bg-white h-7 p-3 mx-auto"
+                type="search"
+                placeholder="Keresés..."
+              />
+            </div>
+            <div className="w-90 mx-auto max-h-80 overflow-y-auto pr-2">
+              <div className="grid grid-cols-1 gap-2">
+                {etelek.map((value, index) => (
+                  <div
+                    key={value.food ?? index}
+                    className="grid grid-cols-[50px_1fr_50px] gap-3 w-full h-15 bg-gray-300 rounded-2xl items-center p-2"
+                  >
+                    <img
+                      src="https://placehold.co/50x50"
+                      alt={value.food}
+                      className="rounded-md"
+                    />
+                    <div className="grid grid-cols-1 grid-rows-2 text-[0.65em] font-bold justify-start">
+                      <div>
+                        <p>{value.food}</p>
+                      </div>
+                      <div>
+                        <p>{value.info}</p>
+                      </div>
                     </div>
+                    <img
+                      src="https://placehold.co/50x50"
+                      alt=""
+                      className="rounded-md"
+                    />
                   </div>
-                </div>
+                ))}
               </div>
+            </div>
           </div>
+        </div>
           <div>
             <div className="grid w-100 bg-[var(--color-box-fill)] p-25 mt-5 rounded-2xl shadow-xl">
                 <div className="grid grid-cols-1 grid-flow-col grid-rows-2">

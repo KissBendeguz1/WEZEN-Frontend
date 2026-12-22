@@ -24,6 +24,9 @@
 
 body{
   background-color: var(--primary-color);
+  overflow: scroll;
+  scrollbar-color: #0b4f4a #5f9e98;
+  scrollbar-width: thin;
 }
 
 .header-container {
